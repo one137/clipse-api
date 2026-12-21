@@ -209,9 +209,9 @@ func writeClipboardData(path string, data *ClipboardData) error {
 	return os.Rename(tmp.Name(), path)
 }
 
-// getClientIP returns the address the proxy forwarded, but only for requests
-// that really come from it: any client can set these headers itself, and a
-// forged one would end up in the logs – and from there in fail2ban's jails.
+// getClientIP believes the proxy's headers only on requests from the proxy.
+// As deployed, NPM is the only peer: the check is for any other setup. NPM
+// passes CF-Connecting-IP on only from cloudflared.
 func getClientIP(r *http.Request) string {
 	peer := r.RemoteAddr
 	if host, _, err := net.SplitHostPort(peer); err == nil {
